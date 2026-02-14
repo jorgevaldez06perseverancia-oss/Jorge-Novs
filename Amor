@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorge & Novallyn ❤️</title>
+
+<!-- Fuente romántica -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family: 'Georgia', serif;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    padding:30px 20px;
+}
+
+/* ===== CARRUSEL ===== */
+.carousel{
+    position:relative;
+    width:350px;
+    height:450px; /* Tamaño fijo */
+    margin:0 auto 20px auto;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.carousel img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover; /* Recorta sin deformar */
+    top:0;
+    left:0;
+    opacity:0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.carousel img.active{
+    opacity:1;
+}
+
+@keyframes fade{
+    from{opacity:0.4;}
+    to{opacity:1;}
+}
+
+/* ===== NOMBRES ROMÁNTICOS ===== */
+h1{
+    font-family: 'Great Vibes', cursive;
+    color:#ff1f3d;
+    font-size:55px;
+    font-weight:normal;
+    margin:25px 0;
+    letter-spacing:2px;
+}
+
+/* ===== TEXTO ===== */
+.texto{
+    max-width:750px;
+    margin:0 auto;
+    line-height:1.8;
+    font-size:18px;
+    padding:0 15px;
+}
+
+/* ===== TIMER ===== */
+.timer{
+    margin-top:50px;
+}
+
+.timer h2{
+    font-weight:normal;
+    margin-bottom:25px;
+    font-size:20px;
+}
+
+/* HILERAS DE DOS */
+.time-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:25px;
+    max-width:400px;
+    margin:0 auto;
+}
+
+.time-box{
+    background:#111;
+    padding:20px 10px;
+    border-radius:12px;
+}
+
+.time{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.label{
+    font-size:14px;
+    color:#aaa;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="carousel">
+    <img src="foto1.jpg" class="active">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+    <img src="foto5.jpg">
+    <img src="foto6.jpg">
+    <img src="foto7.jpg">
+    <img src="foto8.jpg">
+</div>
+
+<h1>Jorge & Novallyn</h1>
+
+<div class="texto">
+Amor mío,
+
+Desde que llegaste a mi vida entendí que hay personas que no solo pasan… sino que transforman todo. Tú transformaste mis días, mis pensamientos, mis planes y hasta mi forma de amar.
+
+Eres mi paz cuando el mundo pesa, mi alegría cuando el día es gris, mi fuerza cuando siento que no puedo más. Contigo aprendí que el amor verdadero no es perfecto, pero sí es sincero, constante y profundo.
+
+Gracias por cada abrazo que me sana, por cada sonrisa que me regalas, por cada momento que construimos juntos. No cambiaría absolutamente nada de nuestra historia, porque cada segundo contigo ha sido un regalo.
+
+Te elijo hoy, mañana y siempre. Te amo con todo lo que soy, con todo lo que fui y con todo lo que seré.
+
+Eres lo mejor que me ha pasado en la vida.
+</div>
+
+<div class="timer">
+    <h2>Compartiendo momentos desde el 26 de septiembre del 2021</h2>
+    <div class="time-grid">
+        <div class="time-box">
+            <div class="time" id="years"></div>
+            <div class="label">Años</div>
+        </div>
+        <div class="time-box">
+            <div class="time" id="months"></div>
+            <div class="label">Meses</div>
+        </div>
+        <div class="time-box">
+            <div class="time" id="days"></div>
+            <div class="label">Días</div>
+        </div>
+        <div class="time-box">
+            <div class="time" id="hours"></div>
+            <div class="label">Horas</div>
+        </div>
+        <div class="time-box">
+            <div class="time" id="minutes"></div>
+            <div class="label">Minutos</div>
+        </div>
+        <div class="time-box">
+            <div class="time" id="seconds"></div>
+            <div class="label">Segundos</div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+/* CARRUSEL AUTOMÁTICO */
+let slides = document.querySelectorAll(".carousel img");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 3000);
+
+/* CONTADOR */
+const startDate = new Date("2021-09-26T00:00:00");
+
+function updateTimer(){
+    const now = new Date();
+    let diff = now - startDate;
+
+    const seconds = Math.floor(diff / 1000) % 60;
+    const minutes = Math.floor(diff / (1000 * 60)) % 60;
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const daysTotal = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    const years = Math.floor(daysTotal / 365);
+    const months = Math.floor((daysTotal % 365) / 30);
+    const days = Math.floor((daysTotal % 365) % 30);
+
+    document.getElementById("years").innerText = years;
+    document.getElementById("months").innerText = months;
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+</script>
+
+</body>
+</html>
